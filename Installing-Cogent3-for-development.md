@@ -47,7 +47,16 @@ $ cd repos/c3dev
 $ conda env create -f c3dev_environment.yml
 ```
 
-This installs, in developer mode, both `c3dev` and `Cogent3`. (Developer mode means `pip` creates a link to directory containing the repository, rather than doing an actual install. Hence any edits you make to Cogent3 files are environment wide.) Now activate the environment.
+This installs, in developer mode, both `c3dev` and `Cogent3`. (Developer mode means `pip` creates a link to directory containing the repository, rather than doing an actual install. Hence any edits you make to Cogent3 files are environment wide.) 
+
+Then, install `cogent3` and all optional dependencies  
+
+```bash
+$ cd path/to/repos/cogent3
+$ flit install --deps all -s --python `which python`
+```  
+
+Now activate the environment.
 
 ```
 $ sac c38dev
@@ -117,4 +126,17 @@ The script will activate the specified Conda environment ("c38dev" in this case)
 The "black" code formatter will analyse the modified files and automatically format the code according to the defined formatting rules. If any changes are needed, "black" will modify the files in place.
 The "isort" import sorter will analyse the modified Python files and reorder import statements according to the specified import style rules. If any changes are needed, "isort" will modify the files in place.
 If any changes are made to the code, the modified files will be updated in the commit with the formatted and sorted code.
-Finally, the commit will proceed with the modified files.
+Finally, the commit will proceed with the modified files.  
+
+## Non-conda  
+
+```bash
+$ cd path/to/repos/c3dev
+$ pip install -e .
+```
+followed by
+
+```bash
+$ cd path/to/repos/cogent3
+$ flit install --deps all -s --python `which python`
+```

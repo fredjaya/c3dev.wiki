@@ -43,7 +43,7 @@ Open a new terminal window for them to take effect.
 ### Create the conda environment
 
 ```
-$ cd repos/c3dev
+$ cd ~/repos/c3dev
 $ conda env create -f c3dev_environment.yml
 ```
 
@@ -52,7 +52,7 @@ This installs, in developer mode, both `c3dev` and `Cogent3`. (Developer mode me
 Then, install `cogent3` and all optional dependencies  
 
 ```bash
-$ cd path/to/repos/cogent3
+$ cd ~/repos/cogent3
 $ flit install --deps all -s --python `which python`
 ```  
 
@@ -72,11 +72,19 @@ Installed in this environment are several command line tools:
 
 ### Test Cogent3 installed correctly
 
-The following should pass!
+Cogent3 utilises [`nox`](https://nox.thea.codes/en/stable/) and `pytest` for unit testing.  
+
+Test that Cogent3 was installed correctly
 
 ```bash
+$ cd ~/repos/cogent3
 $ nox -s test-3.10
-```
+```  
+
+The output should look like  
+```bash
+$ nox > Session test-3.10 was successful.
+```  
 
 ### Configuring your repo with pre-commit hooks
 
@@ -99,7 +107,6 @@ $ c3dev_config <path to c3dev root dir> <path to Cogent3 root dir> --skip_vc
 ```
 $ conda env remove -n c310dev
 ```
-
 
 ## Configuring automated black and isort linting on local commits
 
@@ -131,12 +138,12 @@ Finally, the commit will proceed with the modified files.
 ## Non-conda  
 
 ```bash
-$ cd path/to/repos/c3dev
+$ cd ~/repos/c3dev
 $ pip install -e .
 ```
 followed by
 
 ```bash
-$ cd path/to/repos/cogent3
+$ cd ~/repos/cogent3
 $ flit install --deps all -s --python `which python`
 ```
